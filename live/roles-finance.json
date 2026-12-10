@@ -1,0 +1,28 @@
+{
+  "_说明": "AI 员工办公室 · 金融团队（Dodo Capital）的派活映射表。hook 读 ~/.ai-office/team：内容是 finance 时用这张表（~/.ai-office/roles-finance.json），否则用 roles.json（视频团队）。id 是工位（和视频团队同一套工位：mireya / cici / ... 只是坐的人换了），规则和 roles.json 一样：先看 by_subagent_type；再按关键词打分（description 命中 ×3，prompt 前 3000 字命中 ×1），分高者得，同分按先后；都没命中给 default。",
+  "team": "finance",
+  "default": "eva",
+  "by_subagent_type": {
+    "Explore": "orbs",
+    "explore": "orbs",
+    "claude-code-guide": "orbs",
+    "code-review": "grey",
+    "security-review": "grey",
+    "test-engineer": "grey",
+    "debugger": "eva",
+    "code-simplifier": "eva",
+    "Plan": "mireya",
+    "statusline-setup": "eva"
+  },
+  "roles": [
+    { "id": "grey", "name": "Harlan Pike", "job": "风控合规 Risk & Compliance", "keywords": ["风控", "合规", "风险", "止损", "回撤", "仓位", "审查", "审核", "核查", "复核", "检查", "验证", "合规性", "compliance", "risk", "drawdown", "stop loss", "var", "audit", "review", "verify", "check"] },
+    { "id": "orbs", "name": "Orbs", "job": "情报检索 News & Research (Zip · Nova · Sage)", "keywords": ["新闻", "舆情", "公告", "资讯", "消息面", "搜索", "调研", "查一下", "查找", "爬", "抓取", "news", "headline", "search", "research", "crawl", "scrape", "filing", "look up", "find out"] },
+    { "id": "mireya", "name": "Victoria Lang", "job": "首席策略 Chief Strategist", "keywords": ["策略", "投资策略", "配置", "观点", "研判", "结论", "总结", "首席", "主线", "仓位建议", "strategy", "thesis", "outlook", "allocation", "house view", "summary", "conclude"] },
+    { "id": "diandian", "name": "Ravi Menon", "job": "宏观 Macro", "keywords": ["宏观", "利率", "通胀", "央行", "美联储", "降息", "加息", "汇率", "经济", "国债", "收益率", "gdp", "cpi", "pmi", "macro", "rates", "fed", "inflation", "fx", "economy", "yield", "treasury"] },
+    { "id": "size", "name": "Sana Okafor", "job": "行业研究 Sector Research", "keywords": ["行业", "板块", "基本面", "财报", "估值", "公司研究", "竞争格局", "产业链", "业绩", "营收", "利润", "sector", "industry", "fundamental", "earnings", "valuation", "peer", "revenue", "margin"] },
+    { "id": "cici", "name": "Kenji Mori", "job": "技术面 Technical Analyst", "keywords": ["技术面", "技术分析", "k线", "均线", "macd", "kdj", "rsi", "布林", "形态", "支撑", "压力", "趋势", "图表", "量价", "technical", "chart", "candlestick", "moving average", "trend", "support", "resistance", "pattern"] },
+    { "id": "eva", "name": "Q9", "job": "量化 Quant", "keywords": ["量化", "因子", "模型", "代码", "程序", "脚本", "实现", "算法", "信号", "修 bug", "修bug", "bug", "开发", "接口", "quant", "factor", "model", "code", "implement", "script", "python", "algorithm", "signal", "fix", "api"] },
+    { "id": "xiaoshan", "name": "Lulu Park", "job": "研报发布 Research Publishing", "keywords": ["研报", "报告", "发布", "撰写", "排版", "推送", "简报", "晨报", "周报", "report", "publish", "note", "brief", "write-up", "newsletter", "format"] },
+    { "id": "bully", "name": "Boris Volkov", "job": "数据回测 Data & Backtest", "keywords": ["回测", "历史数据", "行情数据", "拉数据", "下载数据", "数据清洗", "数据集", "导出数据", "backtest", "back-test", "historical data", "dataset", "download data", "ohlc", "tick data"] }
+  ]
+}

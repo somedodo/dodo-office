@@ -1,0 +1,4 @@
+#!/bin/zsh
+# council — Ask the advisor council (GPT / Gemini / Qwen / Grok), Claude decides: council "topic" [--rounds 2]
+ROOT="${0:A:h:h}"
+exec "$(command -v python3 || echo /opt/homebrew/bin/python3)" "$ROOT/live/council.py" "$@"

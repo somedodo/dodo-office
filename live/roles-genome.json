@@ -1,0 +1,28 @@
+{
+  "_说明": "AI 员工办公室 · 基因团队（Dodo Genomics）的派活映射表。hook 读 ~/.ai-office/team：内容是 genome 时用这张表（~/.ai-office/roles-genome.json），否则按各自团队的表。id 是工位（和视频团队同一套工位，只是坐的人换了：mireya=Greta 首席科学家 / cici=Tomás 结构生物学 / diandian=Hana 文献研究 / eva=SEQ-9 测序平台 / grey=Elias 质量与合规（数据质控·伦理合规）/ xiaoshan=Lucía 实验员 / bully=Kwame 计算集群 / size=Yusuf 生物信息学 / orbs=粒子球 数据库检索）。规则和 roles.json 一样：先看 by_subagent_type；再按关键词打分（description 命中 ×3，prompt 前 3000 字命中 ×1），分高者得，同分按先后；都没命中给 default。",
+  "team": "genome",
+  "default": "size",
+  "by_subagent_type": {
+    "Explore": "orbs",
+    "explore": "orbs",
+    "claude-code-guide": "orbs",
+    "code-review": "grey",
+    "security-review": "grey",
+    "test-engineer": "grey",
+    "debugger": "size",
+    "code-simplifier": "size",
+    "Plan": "mireya",
+    "statusline-setup": "size"
+  },
+  "roles": [
+    { "id": "grey", "name": "Elias Brandt", "job": "质量与合规 Quality & Ethics（数据质控 · 伦理合规）", "keywords": ["质控", "数据质控", "伦理", "合规", "知情同意", "隐私", "去标识", "审查", "审核", "核查", "复核", "检查", "验证", "qc", "quality control", "ethics", "irb", "consent", "compliance", "de-identif", "privacy", "review", "verify", "audit", "check"] },
+    { "id": "orbs", "name": "Orbs", "job": "数据库检索 Database Probes (Zip · Nova · Sage)", "keywords": ["检索", "搜索", "调研", "查一下", "查找", "数据库", "爬", "抓取", "search", "research", "look up", "find out", "crawl", "scrape", "database"] },
+    { "id": "diandian", "name": "Hana Kobayashi", "job": "文献研究 Literature Researcher", "keywords": ["文献", "论文", "综述", "引用", "pubmed", "期刊", "摘要", "读论文", "literature", "paper", "review article", "citation", "journal", "abstract", "preprint", "biorxiv"] },
+    { "id": "cici", "name": "Tomás Ferreira", "job": "结构生物学 Structural Biologist", "keywords": ["结构", "蛋白结构", "折叠", "alphafold", "pdb", "冷冻电镜", "晶体", "分子对接", "结构域", "structure", "protein structure", "fold", "cryo-em", "crystal", "docking", "domain", "plddt", "uniprot"] },
+    { "id": "eva", "name": "SEQ-9", "job": "测序平台 Sequencing Platform", "keywords": ["测序", "测序仪", "建库", "流动槽", "读长", "碱基识别", "fastq", "bam", "illumina", "nanopore", "sequencing", "sequencer", "flow cell", "basecall", "library prep", "read length", "coverage"] },
+    { "id": "xiaoshan", "name": "Lucía Paredes", "job": "实验员 Wet-Lab Scientist", "keywords": ["实验", "湿实验", "移液", "pcr", "引物", "质粒", "细胞培养", "电泳", "样本", "试剂", "实验方案", "protocol", "wet lab", "pipette", "primer", "plasmid", "cell culture", "western", "gel", "sample", "reagent", "assay", "crispr"] },
+    { "id": "mireya", "name": "Dr. Greta Lindqvist", "job": "首席科学家 Chief Scientist", "keywords": ["首席", "科学问题", "假设", "研究方案", "实验设计", "结论", "总结", "评估", "立项", "chief scientist", "hypothesis", "study design", "experimental design", "summary", "conclude", "proposal", "grant"] },
+    { "id": "bully", "name": "Kwame Asante", "job": "计算集群 Compute Cluster", "keywords": ["集群", "算力", "批量", "大规模计算", "并行", "跑任务", "gpu", "hpc", "cluster", "slurm", "batch job", "compute", "parallel", "render", "heavy job"] },
+    { "id": "size", "name": "Yusuf Demir", "job": "生物信息学 Bioinformatics", "keywords": ["生信", "生物信息", "比对", "变异", "注释", "基因组", "转录组", "流程", "代码", "脚本", "程序", "实现", "修 bug", "修bug", "bug", "bioinformatics", "alignment", "variant", "annotation", "genome", "rna-seq", "pipeline", "nextflow", "snakemake", "code", "script", "python", "implement", "fix", "api", "ensembl", "vcf"] }
+  ]
+}

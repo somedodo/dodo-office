@@ -1,0 +1,4 @@
+#!/bin/zsh
+# stock — Dodo Capital stock analysis (needs daily_stock_analysis, see README): stock "AAPL"
+ROOT="${0:A:h:h}"
+exec "$(command -v python3 || echo /opt/homebrew/bin/python3)" "$ROOT/live/stockdesk.py" "$@"

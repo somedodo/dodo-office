@@ -1,0 +1,28 @@
+{
+  "_说明": "AI 员工办公室 · 游戏工作室团队（Dodo Interactive，《万象星域》开发组）的派活映射表。hook 读 ~/.ai-office/team：内容是 game 时用这张表（~/.ai-office/roles-game.json），否则按各自团队的表。id 是工位（和视频团队同一套工位，只是坐的人换了），规则和 roles.json 一样：先看 by_subagent_type；再按关键词打分（description 命中 ×3，prompt 前 3000 字命中 ×1），分高者得，同分按先后；都没命中给 default。创意总监和叙事编剧是同一个人（Selene，mireya 工位）。",
+  "team": "game",
+  "default": "eva",
+  "by_subagent_type": {
+    "Explore": "orbs",
+    "explore": "orbs",
+    "claude-code-guide": "orbs",
+    "code-review": "grey",
+    "security-review": "grey",
+    "test-engineer": "grey",
+    "debugger": "eva",
+    "code-simplifier": "eva",
+    "Plan": "xiaoshan",
+    "statusline-setup": "eva"
+  },
+  "roles": [
+    { "id": "grey", "name": "Hollis Crane", "job": "QA 测试 QA Tester", "keywords": ["测试", "质检", "QA", "复现", "回归", "bug", "卡墙", "穿模", "崩溃", "验收", "审查", "检查", "验证", "playtest", "repro", "regression", "crash", "softlock", "review", "verify", "test", "check", "acceptance"] },
+    { "id": "orbs", "name": "Orbs", "job": "资料调研 Research (像素精灵)", "keywords": ["调研", "搜索", "查资料", "参考", "竞品", "查一下", "查找", "抓取", "research", "search", "reference", "look up", "find out", "competitor", "crawl", "scrape"] },
+    { "id": "mireya", "name": "Selene Ward", "job": "创意总监 · 叙事 Creative Director & Narrative", "keywords": ["创意", "总监", "叙事", "剧情", "故事", "世界观", "文案", "台词", "对白", "设定", "角色设定", "七重封印", "创意方向", "creative", "director", "narrative", "story", "lore", "dialogue", "script", "writing", "worldbuilding"] },
+    { "id": "size", "name": "Rhea Solano", "job": "关卡设计 Level Designer", "keywords": ["关卡", "关卡设计", "灰盒", "白盒", "地图", "布局", "动线", "传送门位置", "区域", "level", "level design", "blockout", "graybox", "greybox", "layout", "map", "encounter", "portal placement"] },
+    { "id": "cici", "name": "Mika Tanabe", "job": "技术美术 Tech Artist (Blender)", "keywords": ["技术美术", "美术", "建模", "blender", "bpy", "模型", "贴图", "材质", "着色器", "shader", "绑骨", "动画", "渲染", "灯光", "截图", "效果图", "hdrp", "tech art", "model", "texture", "material", "rig", "animation", "lighting", "vfx", "mesh"] },
+    { "id": "diandian", "name": "Theo Lindgren", "job": "音效作曲 Audio & Composer", "keywords": ["音效", "音乐", "配乐", "作曲", "声音", "混音", "foley", "ambience", "audio", "music", "sound", "sfx", "compose", "soundtrack", "mix"] },
+    { "id": "eva", "name": "PATCH-7", "job": "玩法程序 Gameplay Programmer", "keywords": ["玩法程序", "代码", "程序", "实现", "脚本", "c#", "unity", "修 bug", "修bug", "开发", "系统", "状态机", "感知", "接口", "gameplay", "code", "implement", "script", "fix", "programming", "system", "state machine", "monobehaviour"] },
+    { "id": "xiaoshan", "name": "Juno Park", "job": "制作人 · 排期 Producer", "keywords": ["制作人", "排期", "计划", "里程碑", "进度", "规划", "范围", "砍需求", "周报", "deadline", "producer", "schedule", "milestone", "roadmap", "plan", "scope", "timeline", "sprint"] },
+    { "id": "bully", "name": "Boone Kowalski", "job": "构建打包 Build Engineer", "keywords": ["构建", "打包", "编译", "发版", "出包", "导出", "build", "package", "compile", "release", "ship", "export", "ci", "nightly", "app bundle"] }
+  ]
+}

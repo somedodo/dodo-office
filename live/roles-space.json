@@ -1,0 +1,28 @@
+{
+  "_说明": "AI 员工办公室 · 太空团队（Dodo Orbital，任务控制 + 在轨值班）的派活映射表。hook 读 ~/.ai-office/team：内容是 space 时用这张表（~/.ai-office/roles-space.json），否则按各自团队的表。id 是工位（和别的团队同一套工位，只是坐的人换了），规则和 roles.json 一样：先看 by_subagent_type；再按关键词打分（description 命中 ×3，prompt 前 3000 字命中 ×1），分高者得，同分按先后；都没命中给 default。Dodo 是飞行总监（总调度，Claude 拍板），不在表里。",
+  "team": "space",
+  "default": "eva",
+  "by_subagent_type": {
+    "Explore": "orbs",
+    "explore": "orbs",
+    "claude-code-guide": "orbs",
+    "code-review": "grey",
+    "security-review": "grey",
+    "test-engineer": "grey",
+    "debugger": "eva",
+    "code-simplifier": "eva",
+    "Plan": "mireya",
+    "statusline-setup": "eva"
+  },
+  "roles": [
+    { "id": "grey", "name": "Ingrid Halvorsen", "job": "飞行安全 Range Safety & Flight Rules", "keywords": ["安全", "飞行安全", "飞行规则", "靶场", "审查", "检查", "验证", "测试", "风险", "中止", "放行", "核对", "合规", "range safety", "flight rules", "safety", "review", "verify", "check", "test", "risk", "abort", "go/no-go", "no-go", "compliance"] },
+    { "id": "orbs", "name": "Probes", "job": "深空探测 · 资料调研 Deep-space probes / research", "keywords": ["调研", "搜索", "查资料", "查一下", "查找", "抓取", "参考", "探测器", "深空", "research", "search", "look up", "find out", "reference", "crawl", "scrape", "probe", "deep space", "dsn"] },
+    { "id": "mireya", "name": "Amara Okoye", "job": "指令长 Mission Commander", "keywords": ["指令长", "任务", "乘组", "计划", "统筹", "决策", "方案", "时间线", "舱外", "出舱", "commander", "mission", "crew", "plan", "timeline", "eva prep", "decision", "lead"] },
+    { "id": "cici", "name": "Yuki Sato", "job": "轨道力学 Orbital Mechanics", "keywords": ["轨道", "轨道力学", "变轨", "转移", "交会", "对接", "点火", "星历", "两行根数", "地面轨迹", "过境", "orbit", "orbital", "trajectory", "hohmann", "delta-v", "Δv", "rendezvous", "docking", "tle", "ephemeris", "ground track", "pass", "burn"] },
+    { "id": "diandian", "name": "Leo Marchetti", "job": "CAPCOM 通信 Communications", "keywords": ["通信", "通讯", "通话", "广播", "播报", "转达", "通知", "消息", "capcom", "comms", "communication", "voice", "relay", "announce", "notify", "message", "radio", "loop"] },
+    { "id": "eva", "name": "CASE-3", "job": "制导导航 Guidance & Navigation (GNC)", "keywords": ["制导", "导航", "姿态", "控制", "代码", "程序", "实现", "脚本", "开发", "修 bug", "修bug", "接口", "算法", "guidance", "navigation", "gnc", "attitude", "control", "code", "implement", "script", "fix", "programming", "algorithm", "api"] },
+    { "id": "size", "name": "Noor Haddad", "job": "行星科学 · 太空天气 Planetary Science & Space Weather", "keywords": ["行星", "行星科学", "太空天气", "太阳", "耀斑", "磁暴", "极光", "小行星", "近地", "彗星", "陨石", "月球", "火星", "科学", "planetary", "planet", "space weather", "sun", "solar", "flare", "kp", "geomagnetic", "aurora", "asteroid", "neo", "comet", "moon", "mars", "science"] },
+    { "id": "xiaoshan", "name": "Pip Navarro", "job": "任务日志发布 Mission Log & Publishing", "keywords": ["日志", "任务日志", "发布", "记录", "总结", "日报", "博客", "推文", "文案", "写稿", "log", "mission log", "publish", "post", "blog", "summary", "report", "write-up", "changelog"] },
+    { "id": "bully", "name": "Otto Brandt", "job": "地面站遥测 Ground Station & Telemetry", "keywords": ["遥测", "地面站", "数据", "下行", "信号", "监控", "跟踪", "接收", "批量", "后台", "telemetry", "ground station", "data", "downlink", "signal", "monitor", "tracking", "track", "batch", "background", "fetch data"] }
+  ]
+}
