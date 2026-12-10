@@ -25,7 +25,7 @@ const cnShort = r => r.cn.split(/[ （]/)[0];
 const roster = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, { ...r, make: SPACE_MAKERS[k], tag: `${r.name} · ${k === 'dodo' ? '飞行总监' : r.cn}` }]));
 
 export default {
-  id: 'space', name: 'Dodo Orbital', cn: '太空团队', tagline: 'Mission control · night shift in low Earth orbit',
+  id: 'space', name: 'Dodo Orbital', cn: '太空版', tagline: 'Mission control · night shift in low Earth orbit',
   accent: '#4fb4ff',   // 太空蓝（12-10 Evan：保留蓝色）：和金融的琥珀、基因的青绿、游戏的血月红都拉开
   icon: svg('<ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2.6"/><path d="M18.6 5.4l1.6-1.6M17.4 4.6l3 3"/>'),
   scenes: ['space'], defaultScene: 'space',

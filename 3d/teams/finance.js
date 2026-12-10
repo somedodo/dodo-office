@@ -22,7 +22,7 @@ const R = {
 const roster = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, { ...r, make: FIN_MAKERS[k], tag: `${r.name} · ${r.cn}` }]));
 
 export default {
-  id: 'finance', name: 'Dodo Capital', cn: '金融团队', tagline: 'Research & strategy desk · Floor 42',
+  id: 'finance', name: 'Dodo Capital', cn: '金融版', tagline: 'Research & strategy desk · Floor 42',
   accent: '#ffb000', icon: svg(K('currentColor', 9, 4, 18, 14, 7) + K('none', 13, 6, 20, 9, 12) + K('currentColor', 7, 3, 15, 11, 17)),
   scenes: ['trading'], defaultScene: 'trading',
   roster,

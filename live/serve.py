@@ -27,6 +27,11 @@
 #   POST /cmd/gene {text}     → 认出基因符号 / rsID / UniProt / Ensembl 号就开跑（后台线程，约 30 秒），{ok, sid, q}；认不出 400；正在查另一个 409
 #   GET  /gene/state          → 正在查哪个 + 上一次的摘要
 #   GET  /gene/result?sid=    → 一次查询的完整结果（含 AlphaFold 结构的 CA 坐标 + pLDDT + 二级结构），sid=last 取最近一次
+#   —— 接入你的 AI（aichat.py；命令栏背后用哪个 AI，key 只存在 config.json，永远不回给页面）——
+#   GET  /cmd/ai              → 现在接的是哪个、有没有 key、Claude Code 装没装 / 登没登录、可选的几家
+#   POST /cmd/ai {provider, model, base_url, api_key}   → 保存        POST /cmd/ai/test → 发一句 ping 试试通不通
+#   页面令牌：/office/index.html 由本服务器同源打开时，令牌直接写进页面（<meta name="office-token">），不用 dodo 也能直接发消息；
+#            别的网站读不到同源页面的内容，跨站嵌入（Sec-Fetch-Site 不是 same-origin / none）不写。
 #   —— 太空团队 · 任务控制台（spacedesk.py；只查公开接口 wheretheiss.at / The Space Devs / NASA-JPL / NOAA SWPC，不要 key）——
 #   POST /cmd/space {text}    → /iss /launch /neo [名字] /sun 开跑（后台线程，约 15 秒），{ok, sid, cmd, arg}；认不出 400；正在跑另一条 409
 #   GET  /space/state         → 正在跑哪条 + 每种命令最近一次的结果
@@ -50,6 +55,7 @@ import stockdesk  # noqa: E402
 import genedesk  # noqa: E402
 import gamedesk  # noqa: E402
 import spacedesk  # noqa: E402
+import aichat  # noqa: E402
 import quotes  # noqa: E402
 import socket, shutil, subprocess  # noqa: E402
 import config  # noqa: E402
@@ -368,6 +374,11 @@ class H(http.server.BaseHTTPRequestHandler):
                 if not sid:
                     return self.jsend(409, {'ok': False, 'busy': True, 'cur': genedesk.running()})
                 return self.jsend(200, {'ok': True, 'sid': sid, 'q': gq['q'], 'kind': gq['kind']})
+            if path == '/cmd/ai':
+                ok, err = aichat.set_config(b)
+                return self.jsend(200 if ok else 400, {'ok': ok, 'error': err, **aichat.status()})
+            if path == '/cmd/ai/test':
+                return self.jsend(200, aichat.test())
             if path == '/cmd/stop':
                 return self.jsend(200, {'stopped': OFFICE_CMD.stop()})
             if path == '/cmd/cards':
@@ -430,6 +441,8 @@ class H(http.server.BaseHTTPRequestHandler):
             if path.startswith('/cmd'):
                 if not self.cmd_auth(False):
                     return self.send(403, 'forbidden')
+                if path == '/cmd/ai':
+                    return self.jsend(200, aichat.status())
                 if path == '/cmd/state':
                     return self.jsend(200, OFFICE_CMD.state())
                 if path == '/cmd/cards':
@@ -444,7 +457,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 self.send_header('Content-Length', '0')
                 self.end_headers()
             elif path == '/health':
-                self.send(200, 'ok cmd cards ai team stock gene game space')
+                self.send(200, 'ok cmd cards ai team stock gene game space byoai')
             elif path == '/team':
                 self.jsend(200, {'team': team_get(), 'teams': list(TEAMS)})
             elif path == '/stock/state':
@@ -521,6 +534,9 @@ class H(http.server.BaseHTTPRequestHandler):
                 self.send(200, json.dumps(v, ensure_ascii=False), 'application/json; charset=utf-8')
             elif path == '/roles':
                 self.file(DATA, 'roles.json')
+            elif path == '/office/index.html' and self.host_ok() and (self.headers.get('Sec-Fetch-Site') or 'none') in ('same-origin', 'none'):
+                html = open(os.path.join(OFFICE, 'index.html'), encoding='utf-8').read().replace('<!--OFFICE_TOKEN-->', f'<meta name="office-token" content="{TOKEN}">', 1)
+                self.send(200, html.encode('utf-8'), 'text/html; charset=utf-8')
             elif path.startswith('/office/'):
                 self.file(OFFICE, path[len('/office/'):])
             elif path.startswith('/core/'):

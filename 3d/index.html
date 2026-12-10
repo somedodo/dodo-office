@@ -1,6 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>Dodo 办公室 · AI Staff Office</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!--OFFICE_TOKEN-->
 <link rel="stylesheet" href="/core/fonts/fonts.css">
 <style>
 html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;position:absolute;left:0;top:0}
@@ -144,12 +145,13 @@ body.day #hint{text-shadow:none}
   <section id="chat" class="collapsed">
     <header id="chead"><span class="dot"></span><span class="st" id="st">Dodo · standing by</span>
       <button id="b-stop" class="stop" disabled title="中断正在跑的命令">停止</button>
+      <button id="b-ai" title="接入你的 AI：Claude Code / API Key / 本机模型">接入 AI</button>
       <button id="b-new" title="清空面板，开一个新的办公室会话">新对话</button>
       <button id="b-fold" class="fold" title="展开 / 收起">▴</button></header>
     <div id="body"><div id="tasks"></div><div id="msgs"></div></div>
   </section>
   <form id="bar" autocomplete="off"><div id="toast"></div><textarea id="inp" rows="1" placeholder="Tell Dodo…   @全体成员 全员干活 · @council 开参谋会 · @gpt @gemini @qwen 单独咨询 · @grokbot 转交" spellcheck="false"></textarea><button id="send" type="submit" title="发送（回车）">↑</button></form>
-  <div id="hint">Enter 发送 · Shift+Enter 换行 · 拖拽转视角 · 滚轮缩放 · R 回正 · 1–8 工位 · W 忙碌演示 · C 参谋席 · B Council 板 · T Token 账本 · Q 行情板 · O 粒子球 · K 键盘 · H 超大屏 · G 客厅 · D 换团队 · S 换场景 · E 观景窗 · F 空间站外景 · J 小克跳进传送门（游戏里 J 回来）</div>
+  <div id="hint">Enter 发送 · Shift+Enter 换行 · 拖拽转视角 · 滚轮缩放 · R 回正 · 1–8 工位 · W 忙碌演示 · C 参谋席 · B Council 板 · T Token 账本 · Q 行情板 · O 粒子球 · K 键盘 · H 超大屏 · G 客厅 · D 换版本 · S 换场景 · E 观景窗 · F 空间站外景 · J 小克跳进传送门（游戏里 J 回来）</div>
 </div>
 <script>/* live 模式才显示命令栏（main.js 用它的高度给全景机位留底边） */
 (function(){var q=new URLSearchParams(location.search),live=q.get('demo')!=='1'&&(q.get('live')==='1'||!(q.has('shot')||q.has('t')||q.has('ts')));if(live&&q.get('cmd')!=='0')document.getElementById('dock').hidden=false;})();</script>

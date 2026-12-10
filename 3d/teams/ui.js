@@ -30,7 +30,7 @@ export const teamStore = store;
 export function initTeamUI({ ids, teams, current, onPick }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
   const bar = document.createElement('div'); bar.id = 'team'; document.body.append(bar);
-  bar.innerHTML = '<span class="cap">TEAM</span>';
+  bar.innerHTML = '<span class="cap">EDITION</span>';   // 12-10：「团队」改叫「版」（太空版 / 基因版 / 金融版 / 游戏版）
   const chips = {};
   for (const id of ids) {
     const T = teams[id]; if (!T) continue;

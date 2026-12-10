@@ -11,7 +11,7 @@ function init() {
   const chat = $('chat'), st = $('st'), msgs = $('msgs'), tasksEl = $('tasks'), inp = $('inp'), send = $('send'), bStop = $('b-stop'), bNew = $('b-new'), bFold = $('b-fold'), toastEl = $('toast');
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
   let TOKEN = '';
-  { const m = location.hash.match(/[#&]t=([A-Za-z0-9_\-]{16,})/); if (m) { TOKEN = m[1]; store.set('officeToken', TOKEN); } else TOKEN = store.get('officeToken') || ''; }
+  { const m = location.hash.match(/[#&]t=([A-Za-z0-9_\-]{16,})/), mt = document.querySelector('meta[name="office-token"]')?.content; if (m) { TOKEN = m[1]; store.set('officeToken', TOKEN); } else if (mt) { TOKEN = mt; store.set('officeToken', TOKEN); } else TOKEN = store.get('officeToken') || ''; }   // 同源打开时服务器把令牌写进页面：不用 dodo 也能直接发消息
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 
   const S = { running: false, job: null, start: 0, tools: 0, err: false, auth: !!TOKEN, online: true, ctrl: null, sid: '', turns: [], lastA: '' };
@@ -65,7 +65,7 @@ function init() {
   }
   const atBottom = () => msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 40;
   function scrollEnd(force) { if (force || atBottom()) requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; }); }
-  function empty() { if (!msgs.children.length) msgs.innerHTML = `<div class="empty">${S.auth ? '跟 Dodo 说点什么——这里是一个固定的"办公室会话"，会接着上次聊。' : '没拿到令牌：请在终端运行 <b>dodo</b>（或在 Claude Code 里打 /dodo）重新打开办公室，才能在这里发命令。'}</div>`; }
+  function empty() { if (!msgs.children.length) msgs.innerHTML = `<div class="empty">${S.auth ? '跟 Dodo 说点什么——像平常用 AI 一样直接打字（右上角「AI」按钮换成你自己的 AI）。' : '没拿到令牌：请在终端运行 <b>dodo</b>（或在 Claude Code 里打 /dodo）重新打开办公室，才能在这里发命令。'}</div>`; }
   const el = (cls, html, tag = 'div') => { const d = document.createElement(tag); d.className = cls; if (html !== undefined) d.innerHTML = html; return d; };
   const fmtMs = ms => { const s = Math.round(ms / 1000); return s >= 60 ? `${Math.floor(s / 60)}m${String(s % 60).padStart(2, '0')}s` : `${s}s`; };
 
@@ -279,6 +279,7 @@ function init() {
   async function sendText(text, { quiet = false, show = '' } = {}) {
     if (!S.auth) { toast('没有令牌：请用 dodo 重新打开办公室'); return 'noauth'; }
     if (S.running) { if (!quiet) toast('Dodo 正忙——等这条做完，或先按"停止"'); return 'busy'; }
+    if (window.OFFICE_AI && !window.OFFICE_AI.configured) { toast('先接入一个 AI，接好就能直接聊'); window.OFFICE_AI.open(); return 'noai'; }   // aisetup.js
     let r;
     try { r = await api('/cmd', show ? { text, show } : { text }); } catch { S.online = false; toast('连不上办公室服务器'); return 'offline'; }
     if (r.status === 409) { if (!quiet) toast('Dodo 正忙——等这条做完，或先按"停止"'); attachCurrent(); return 'busy'; }
@@ -336,4 +337,5 @@ function init() {
   const PH0 = inp.placeholder; window.OFFICE_CHAT_HINT = h => { inp.placeholder = h || PH0; };   // 团队包：输入框的提示语（金融团队：打股票代码）
   window.OFFICE_CHAT = { stockCode, geneQuery, submit: t => { inp.value = t; grow(); send.disabled = false; return submit(); }, send: sendText, state: S, fold: setFold, token: TOKEN, grokbotReply, route,
     lastAnswer: () => S.lastA, costToday: () => S.turns.filter(x => x.start >= today0()).reduce((a, x) => a + (x.cost || 0), 0) };
+  if (S.auth) import('./aisetup.js').then(m => m.initAiSetup({ api, toast })).catch(e => console.warn('aisetup', e));   // 「接入你的 AI」面板（没接入时自动弹出）
 }

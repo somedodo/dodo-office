@@ -31,7 +31,7 @@ RUN_F = os.path.join(OUT, 'running.json')       # 正在跑哪只（页面刷新
 DISCLAIMER = '仅供研究，不构成投资建议'
 
 # ---------------------------------------------------------------- 认代码
-_PRE = r'(?:请|帮我|给我|麻烦)?\s*(?:分析一下|分析下|分析|看看|看一下|看下|研究一下|研究|查一下|查查|查|analy[sz]e|check)?\s*(?:一下)?\s*(?:股票|个股|ticker|stock)?\s*'
+_PRE = r'(?:请|帮我|给我|麻烦)?\s*(?:分析分析|分析一下|分析下|分析|看看|看一下|看下|研究一下|研究|查一下|查查|查下|查|搜一下|搜下|搜|analy[sz]e|check)?\s*(?:一下)?\s*(?:股票|个股|ticker|stock)?\s*'
 _CODE = (r'(?P<code>'
          r'\$[A-Za-z]{1,5}(?:\.[A-Za-z]{1,2})?'                       # $TSLA / $brk.b
          r'|(?:sh|sz|bj|SH|SZ|BJ)\.?\d{6}'                            # sh600519 / SZ.000001
@@ -42,7 +42,7 @@ _CODE = (r'(?P<code>'
          r'|[A-Za-z]{1,5}(?:\.(?:US|us))?'                            # AAPL / aapl（小写只在带「分析」前缀时认）
          r')')
 _RE = re.compile(r'^\s*' + _PRE + _CODE + r'\s*(?:的?(?:股票|走势|行情))?\s*[。.!！?？]?\s*$')
-_HAS_PRE = re.compile(r'^\s*(?:请|帮我|给我|麻烦)?\s*(?:分析|看看|看一下|看下|研究|查|analy[sz]e|check)', re.I)
+_HAS_PRE = re.compile(r'^\s*(?:请|帮我|帮忙|给我|麻烦)?\s*(?:分析|看看|看一下|看下|研究|查|搜|analy[sz]e|check)', re.I)
 _STOP = {'OK', 'HI', 'YES', 'NO', 'HELP', 'TEST', 'AI', 'GO', 'STOP', 'LOL', 'THX', 'WHAT', 'WHY', 'HOW'}
 
 
@@ -61,7 +61,7 @@ NAMES = {
 }
 _NAME_KEYS = sorted(NAMES, key=len, reverse=True)
 # 名字两边允许出现的客套话 / 虚词（去掉这些以后只剩一个公司名，才算「查这只股票」）
-_FILL = re.compile(r'(?i)请|帮我|给我|麻烦|分析一下|分析下|分析|看一下|看下|看看|研究一下|研究|查一下|查查|查|一下|股票|个股|股价|走势|行情|'
+_FILL = re.compile(r'(?i)请|帮我|帮忙|给我|麻烦|分析分析|分析一下|分析下|分析|查下|搜一下|搜下|搜搜|搜|说说|讲讲|聊聊|看看吧|看一下|看下|看看|研究一下|研究|查一下|查查|查|一下|股票|个股|股价|走势|行情|'
                    r'怎么样|如何|现在|今天|最近|能买吗|值得买吗|的|呢|吗|analy[sz]e|check|stock|price|[\s。.!！?？,，、:：]')
 
 
@@ -84,7 +84,7 @@ def strict_ok(text, code):
     """不在金融团队时（命令栏 strict=1）只认「明显是在查股票」的：说了公司名 / 代码带数字或交易所后缀或 $ / 句子里有 股、走势、行情。
     光一个字母词（BGM、QA）在视频 / 游戏团队里不当股票。"""
     t = str(text or '')
-    return bool(code) and bool(_by_name(t) or re.search(r'\d|\$', t) or re.search(r'股|走势|行情', t))
+    return bool(code) and bool(_by_name(t) or re.search(r'\d|\$', t) or re.search(r'股|走势|行情', t) or (_HAS_PRE.match(t) and re.search(r'\b[A-Z]{2,5}\b', t)))   # 「查下 NVDA」：动词 + 全大写代码也算
 
 
 def parse(text):

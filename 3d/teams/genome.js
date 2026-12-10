@@ -23,7 +23,7 @@ const cnShort = r => r.cn.split(/[ ·（]/)[0];
 const roster = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, { ...r, make: GEN_MAKERS[k], tag: `${r.name} · ${cnShort(r)}` }]));
 
 export default {
-  id: 'genome', name: 'Dodo Genomics', cn: '基因团队', tagline: 'Genome lab · Building G · night run',
+  id: 'genome', name: 'Dodo Genomics', cn: '基因版', tagline: 'Genome lab · Building G · night run',
   accent: '#3fe0c8', icon: svg('<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 6h7M8.5 18h7M10 9.5h4M10 14.5h4"/>'),
   scenes: ['genelab'], defaultScene: 'genelab',
   roster,

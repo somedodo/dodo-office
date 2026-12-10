@@ -25,7 +25,7 @@ const cnShort = r => r.cn.split(/[ （]/)[0];
 const roster = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, { ...r, make: GAME_MAKERS[k], tag: `${r.name} · ${k === 'dodo' ? '总调度' : r.cn}` }]));
 
 export default {
-  id: 'game', name: 'Dodo Interactive', cn: '游戏工作室', tagline: 'THE SEVEN SEALS · 万象星域 dev team',
+  id: 'game', name: 'Dodo Interactive', cn: '游戏版', tagline: 'THE SEVEN SEALS · 万象星域 dev team',
   accent: '#ff2a3d', icon: svg('<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.2" r=".9" fill="currentColor"/><circle cx="18" cy="13.6" r=".9" fill="currentColor"/>'),
   scenes: ['studio'], defaultScene: 'studio',
   roster,

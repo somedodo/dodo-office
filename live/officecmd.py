@@ -17,6 +17,7 @@ CHAT_F = os.path.join(DATA, 'office-chat.json')
 ERR_F = os.path.join(DATA, 'office-cmd.stderr.log')
 ROLES = os.path.expanduser('~/.ai-office/roles.json')
 import config  # noqa: E402
+import aichat  # noqa: E402
 WORKDIR = config.path('workdir') or os.path.expanduser('~')
 MODEL = 'claude-opus-5-5'          # 不降模型
 MAX_TEXT = 20000
@@ -50,12 +51,18 @@ RULES = """你是 Dodo，Evan 的总调度（AI 员工办公室里的 Chief Disp
    - 红线：游戏仓库 ~/我的游戏 在这里只读——不改代码和文档、不跑 Unity / Blender、不构建、不提交；Evan 要改游戏会另开会话。Evan 用 /idea 提玩法点子时：先 `game status --fast` 和读 docs/万象星域/00 总纲了解现状，再开 council 讨论，最后你拍板（council decide）并说清放进哪个阶段、第一步做什么。"""
 
 
+CHAT_RULES = """你是 Dodo，「Dodo 办公室」里的总调度（橙色方块）。用户在办公室底部的输入框里跟你聊天，回复会按简单 Markdown 显示。
+像平常的 AI 助手一样回答：用用户的语言、直接、简洁，先给答案；不知道就说不知道，不编数据。
+办公室有四个版本：太空版（命令 /iss /launch /neo /sun）、基因版（输入基因符号如 TP53）、金融版（输入股票代码）、游戏版（/status /build /planet）。
+这些命令用户可以直接在输入框里打，办公室会自己查公开数据并弹卡片；你这边没有工具，需要时就提醒用户打对应的命令。"""
+
+
 def _team_note():
     try:
         t = open(os.path.join(DATA, 'team')).read().strip()
     except OSError:
         t = 'space'
-    return '\n（现在办公室里激活的是' + ({'space': '太空团队 Dodo Orbital：Evan 多半在看太空（space iss / launch / neo / sun）。', 'finance': '金融团队 Dodo Capital：Evan 多半在研究股票。', 'game': '游戏工作室 Dodo Interactive：Evan 多半在推进《万象星域》（~/我的游戏，只读）。'}.get(t) or '太空团队 Dodo Orbital。') + '）'
+    return '\n（现在办公室里激活的是' + ({'space': '太空版 Dodo Orbital：Evan 多半在看太空（space iss / launch / neo / sun）。', 'finance': '金融版 Dodo Capital：Evan 多半在研究股票。', 'game': '游戏版 Dodo Interactive：Evan 多半在推进《万象星域》（~/我的游戏，只读）。'}.get(t) or '太空团队 Dodo Orbital。') + '）'
 
 
 def _timeout_s():
@@ -256,6 +263,11 @@ class Office:
     def _run(self, job, retry=True):
         if retry:
             job.emit({'t': 'start', 'id': job.id, 'q': job.show, 'ts': job.turn['start'], 'resume': bool(job.sid0)})
+            cur = aichat.current()
+            if cur is None:
+                return self._finish(job, False, '还没接入 AI：点命令栏右上角「接入 AI」选一个（Claude Code / API Key / 本机 Ollama）')
+            if cur['kind'] != 'cli':
+                return self._run_api(job, cur)
         args = [_claude(), '-p', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
                 '--model', MODEL, '--permission-mode', 'bypassPermissions', '--permission-prompts', 'none',
                 '--append-system-prompt', RULES + _team_note()]
@@ -308,6 +320,28 @@ class Office:
         if r:
             return self._finish(job, not r.get('is_error'), None if not r.get('is_error') else _short(r.get('result') or r.get('subtype') or 'error', 300))
         return self._finish(job, job.proc.returncode == 0, None if job.proc.returncode == 0 else _short(err.strip().splitlines()[-1] if err.strip() else f'claude 退出码 {job.proc.returncode}', 300))
+
+    # ---- 接入的是 API（不是 Claude Code）：像平常一样聊天，流式回字 ----
+    def _run_api(self, job, cur):
+        job.emit({'t': 'init', 'sid': '', 'model': f"{aichat.PRESETS[cur['provider']]['name']} · {cur.get('model')}"})
+        msgs = []
+        for h in self.hist[-12:]:   # 最近几轮当上下文（「新对话」会清掉）
+            if h.get('q') and h.get('a') and h.get('ok'):
+                msgs += [{'role': 'user', 'content': h['q']}, {'role': 'assistant', 'content': h['a']}]
+        msgs.append({'role': 'user', 'content': job.q})
+        parts = []
+
+        def delta(t):
+            parts.append(t)
+            job.turn['a'] = ''.join(parts)
+            job.emit({'t': 'delta', 'text': t})
+        text, err = aichat.stream(cur, CHAT_RULES + _team_note(), msgs, delta, stop=lambda: job.stopped)
+        if text:
+            job.turn['a'] = text
+            job.emit({'t': 'text', 'text': text})
+        if job.stopped:
+            return self._finish(job, False, '已停止', stopped=True)
+        return self._finish(job, not err, err)
 
     def _handle(self, job, o, texts):
         t, parent = o.get('type'), o.get('parent_tool_use_id')
