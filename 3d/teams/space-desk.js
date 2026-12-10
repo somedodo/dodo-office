@@ -10,7 +10,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const short = (s, n = 34) => { s = String(s || '').trim(); return [...s].length > n ? [...s].slice(0, n - 1).join('') + '…' : s; };
 const hhmm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const KIND_CN = { iss: '空间站在哪', launch: '近期发射', neo: '近地小行星', sun: '太空天气' };
-const ACC = '#4fd8ff';
+const ACC = '#4fb4ff';   // = 太空团队主色
 
 async function getJSON(u) { try { const r = await fetch(u, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } }
 async function fetchResult(sid) { const r = await getJSON(`/space/result?sid=${encodeURIComponent(sid)}`); if (r && r.kind) { SPACES.res[r.kind] = r; SPACES.ver++; } return r; }

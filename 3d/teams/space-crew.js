@@ -4,7 +4,7 @@
 // 「一眼看得出是另一家公司」：人人下半身一件舱内工装（IVA 连体服：白 / 海军蓝 / 橙色点缀，拉链 + 立领 + 腰带）+ 胸前同一枚圆形任务徽章（DODO ORBITAL，轨道椭圆 + 小卫星）+ 一条海军蓝名牌布条。
 // Dodo 还是 Dodo（同一个橙色本尊）：今天是飞行总监 —— 单耳通讯耳机 + 海军蓝飞行总监马甲，总调度，Claude 拍板。
 import * as THREE from 'three';
-import { makeBlock, mat, rbox as rboxHi } from '../cast3d.js';
+import { makeBlock, mat, rbox as rboxHi, makeMireya } from '../cast3d.js';
 import { textTex, shadowy } from '../props3d.js';
 import { done, merge, glasses, rboxLo as rbox, addAt as add, basicMat as basic, topOf as top } from './finance-crew.js';
 
@@ -240,4 +240,5 @@ export function spaceNoor() {
 }
 
 // 太空团队的工位 → 角色构建函数
-export const SPACE_MAKERS = { dodo: spaceDodo, mireya: spaceAmara, cici: spaceYuki, diandian: spaceLeo, eva: spaceCase, grey: spaceIngrid, xiaoshan: spacePip, bully: spaceOtto, size: spaceNoor };
+// 指令长工位：12-10 Evan 要保留原来那个蓝色、头顶带发卡的角色（cast3d.makeMireya），只改名字和岗位；spaceAmara 留着备用
+export const SPACE_MAKERS = { dodo: spaceDodo, mireya: makeMireya, cici: spaceYuki, diandian: spaceLeo, eva: spaceCase, grey: spaceIngrid, xiaoshan: spacePip, bully: spaceOtto, size: spaceNoor };

@@ -12,7 +12,7 @@ const svg = b => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" st
 // limb = 打字时伸出来的前臂颜色（= 袖子），tagCol = 名牌底色，tint = 全息屏 / 任务板 / 超大屏上的个人色
 const R = {
   dodo: { name: 'Dodo', full: 'Dodo', title: 'Flight Director', cn: '飞行总监 · 总调度（Claude 拍板）', h: 2.6, limb: '#1f2a44', tagCol: '#c4643f', tint: '#ff9a4a' },
-  mireya: { name: 'Amara', full: 'Amara Okoye', nick: 'CDR', title: 'Mission Commander', cn: '指令长', h: 3.05, limb: '#dfe4ea', tagCol: '#2c5d87', tint: '#9fd0ff' },
+  mireya: { name: 'Amara', full: 'Amara Okoye', nick: 'CDR', title: 'Mission Commander', cn: '指令长', h: 2.7, limb: '#7aaed2', tagCol: '#2c5d87', tint: '#9fd0ff' },
   cici: { name: 'Yuki', full: 'Yuki Sato', nick: 'Hohmann', title: 'Orbital Mechanics', cn: '轨道力学', h: 1.85, limb: '#2c3b5e', tagCol: '#b85f0a', tint: '#ff8a3a' },
   diandian: { name: 'Leo', full: 'Leo Marchetti', nick: 'Loud & Clear', title: 'CAPCOM', cn: 'CAPCOM 通信', h: 2.3, limb: '#1f2a44', tagCol: '#2a7a4a', tint: '#86ffc0' },
   eva: { name: 'CASE-3', full: 'CASE-3', nick: 'Gyro', title: 'Guidance & Navigation', cn: '制导导航', h: 4.4, limb: '#dfe4ea', tagCol: '#3a4f6e', tint: '#8ff0ff' },
@@ -26,7 +26,7 @@ const roster = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, { ...r, 
 
 export default {
   id: 'space', name: 'Dodo Orbital', cn: '太空团队', tagline: 'Mission control · night shift in low Earth orbit',
-  accent: '#ff6a1f',   // 任务橙（国际橙）：和金融的琥珀、基因的青绿、游戏的血月红都拉开
+  accent: '#4fb4ff',   // 太空蓝（12-10 Evan：保留蓝色）：和金融的琥珀、基因的青绿、游戏的血月红都拉开
   icon: svg('<ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2.6"/><path d="M18.6 5.4l1.6-1.6M17.4 4.6l3 3"/>'),
   scenes: ['space'], defaultScene: 'space',
   roster,
@@ -52,7 +52,7 @@ export default {
     c.lineCap = 'round'; c.lineJoin = 'round';
     c.fillStyle = '#3f7fd8'; c.beginPath(); c.arc(S * .5, S * .52, S * .15, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#86d0a0'; c.beginPath(); c.ellipse(S * .46, S * .48, S * .05, S * .07, .5, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#ff6a1f'; c.shadowColor = '#ff6a1f'; c.shadowBlur = S * .05; c.lineWidth = S * .045;
+    c.strokeStyle = '#4fb4ff'; c.shadowColor = '#4fb4ff'; c.shadowBlur = S * .05; c.lineWidth = S * .045;
     c.beginPath(); c.ellipse(S * .5, S * .52, S * .38, S * .14, -.42, 0, Math.PI * 2); c.stroke(); c.shadowBlur = 0;
     const a = -.9, x = S * .5 + Math.cos(a) * S * .38 * Math.cos(-.42) - Math.sin(a) * S * .14 * Math.sin(-.42), y = S * .52 + Math.cos(a) * S * .38 * Math.sin(-.42) + Math.sin(a) * S * .14 * Math.cos(-.42);
     c.save(); c.translate(x, y); c.rotate(-.42); c.fillStyle = '#e8eef6'; c.fillRect(-S * .035, -S * .025, S * .07, S * .05); c.fillStyle = '#8ff0ff'; c.fillRect(-S * .11, -S * .015, S * .065, S * .03); c.fillRect(S * .045, -S * .015, S * .065, S * .03); c.restore();
