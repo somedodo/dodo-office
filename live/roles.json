@@ -1,0 +1,29 @@
+{
+  "_说明": "AI 员工办公室 · 派活映射表（可直接改，hook 每次现读，改完立刻生效）。规则：先看 by_subagent_type（子助手类型 → 岗位）；再按关键词打分（任务描述 description 命中 ×3，prompt 前 3000 字命中 ×1，只在 hook 里比对、不落盘），分高者得，同分按 roles 的先后；都没命中就给 default。",
+  "default": "eva",
+  "by_subagent_type": {
+    "Explore": "orbs",
+    "explore": "orbs",
+    "claude-code-guide": "orbs",
+    "code-review": "grey",
+    "security-review": "grey",
+    "test-engineer": "grey",
+    "debugger": "eva",
+    "code-simplifier": "eva",
+    "Plan": "eva",
+    "statusline-setup": "eva"
+  },
+  "roles": [
+    { "id": "grey", "name": "Mr. Grey", "job": "QA & Rules", "keywords": ["检查", "质检", "审查", "审核", "核对", "复查", "验收", "验证", "自测", "评审", "audit", "review", "verify", "validate", "check", "qa", "lint"] },
+    { "id": "orbs", "name": "Orbs", "job": "Research (Zip · Nova · Sage)", "keywords": ["调研", "研究", "搜索", "搜一下", "查一下", "查找", "查资料", "爬", "抓取", "热榜", "趋势", "选题", "资料", "research", "search", "crawl", "scrape", "trend", "investigate", "look up", "find out", "explore"] },
+    { "id": "mireya", "name": "Mireya", "job": "Writer / Director", "keywords": ["剧本", "文案", "分镜", "旁白", "台词", "写稿", "脚本稿", "大纲", "标题", "翻译", "字幕", "故事", "script", "storyboard", "copy", "narration", "outline", "translate", "subtitle", "story", "write"] },
+    { "id": "cici", "name": "Cici", "job": "Artist", "keywords": ["画", "画面", "画风", "插画", "动画", "封面", "海报", "建模", "静帧", "样片", "设计", "配图", "角色", "visual", "draw", "illustration", "animation", "animate", "cover", "poster", "design", "art", "3d model", "image"] },
+    { "id": "diandian", "name": "Dot", "job": "Music & SFX", "keywords": ["音乐", "音效", "配音", "配乐", "混音", "拟音", "声音", "歌", "music", "sfx", "audio", "sound", "voice", "tts", "mix", "song"] },
+    { "id": "bully", "name": "Bully", "job": "Night Render", "keywords": ["渲染", "导出", "出片", "合成视频", "render", "export", "encode", "ffmpeg"] },
+    { "id": "xiaoshan", "name": "Hilly", "job": "Publishing", "keywords": ["发布", "抖音", "运营", "定时", "点赞", "评论", "上传", "tiktok", "douyin", "publish", "post", "upload", "schedule"] },
+    { "id": "size", "name": "SIZE", "job": "Token Keeper", "keywords": ["token", "额度", "用量", "账单", "花费", "成本", "usage", "cost", "billing", "quota"] },
+    { "id": "eva", "name": "Eva", "job": "Engineer", "keywords": ["代码", "程序", "修 bug", "修bug", "bug", "工程", "实现", "开发", "重构", "编译", "脚本", "服务器", "接口", "code", "implement", "fix", "refactor", "build", "debug", "program", "server", "api", "app"] }
+  ],
+  "size_daily_budget_tokens": 600000000,
+  "_size_说明": "SIZE 油表满格 = 当天 token 总量（输入+输出+缓存写+缓存读，其中 97% 是缓存读）到这个数。参考：2026-10-20 全天约 5.7 亿。按需改。"
+}

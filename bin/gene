@@ -1,0 +1,4 @@
+#!/bin/zsh
+# gene — Dodo Genomics gene dossier: gene "TP53"   [--json] [--fast]
+ROOT="${0:A:h:h}"
+exec "$(command -v python3 || echo /opt/homebrew/bin/python3)" "$ROOT/live/genedesk.py" "$@"
